@@ -33,9 +33,9 @@ in {
 
   programs.mise.globalConfig = {
     tools = {
-      bun = "1.3";
-      deno = "2.8";
-      node = "24";
+      bun = "1.4";
+      deno = "2.9";
+      node = "26";
     };
     settings = {
       idiomatic_version_file_enable_tools = ["node"];

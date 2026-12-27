@@ -92,16 +92,16 @@ in {
       IRB.conf[:AUTO_INDENT_MODE] = false
       IRB.conf[:HISTORY_FILE] ||= File.join(ENV["XDG_DATA_HOME"], "irb_history")
     '';
-    "mise/default-gems".text = ''
-      rails
-    '';
   };
 
   # pin versions for better reproducibility
   programs.mise.globalConfig = {
-    tools.ruby = "4.0.5";
+    tools.ruby = {
+      version = "4.0.10";
+      # replaces the deprecated default_packages_file
+      postinstall = "gem install rails";
+    };
     settings.idiomatic_version_file_enable_tools = ["ruby"];
-    settings.ruby.default_packages_file = "${config.xdg.configHome}/mise/default-gems";
   };
 
   programs.git.ignores = [".ruby-lsp"];
