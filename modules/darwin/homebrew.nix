@@ -12,9 +12,10 @@ in {
     enable = true;
 
     # Homebrew is shared by all users, so install packages requested by home-manager configs of this host
-    taps = lib.concatLists (fromHomes "taps");
-    brews = lib.concatLists (fromHomes "brews");
-    casks = lib.concatLists (fromHomes "casks");
+    # Several users can request the same package, so install each one only once
+    taps = lib.unique (lib.concatLists (fromHomes "taps"));
+    brews = lib.unique (lib.concatLists (fromHomes "brews"));
+    casks = lib.unique (lib.concatLists (fromHomes "casks"));
     masApps = lib.mkMerge (fromHomes "masApps");
 
     onActivation = {

@@ -16,7 +16,6 @@
 
     casks = [
       "imaging-edge-webcam"
-      "keyboardcleantool"
       "private-internet-access"
     ];
   };

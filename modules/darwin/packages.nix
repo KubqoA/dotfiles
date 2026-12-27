@@ -1,8 +1,11 @@
 {lib, ...}: {
-  imports = lib.imports ["nixos/packages"];
+  imports = lib.imports ["darwin/ai" "nixos/packages"];
 
   homebrew = {
-    taps = ["nolight132/tap"];
+    taps = [
+      "nolight132/tap"
+      "ShayanAbbas1/dbdelve"
+    ];
 
     brews = [
       "bitwarden-cli"
@@ -25,8 +28,11 @@
     ];
 
     casks = [
+      "cap"
+      "ShayanAbbas1/dbdelve/dbdelve"
       "ghostty"
       "helium-browser"
+      "keyboardcleantool"
       "macmediakeyforwarder"
       "monitorcontrol"
       "notion"
@@ -36,12 +42,6 @@
       "tinycast"
       "nolight132/tap/sonora"
       "zed"
-
-      # AI
-      "claude-code@latest"
-      "claude"
-      "codex"
-      "chatgpt"
     ];
 
     masApps = {

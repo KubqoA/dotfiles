@@ -21,7 +21,6 @@
 
     casks = [
       "httpie-desktop"
-      "keyboardcleantool"
       "notion-calendar"
       "slack"
     ];

@@ -30,12 +30,8 @@
 
   # Installed system-wide by the nyckelharpa darwin config
   homebrew = {
-    taps = [
-      "ShayanAbbas1/dbdelve"
-    ];
     brews = ["wrangler"];
     casks = [
-      "ShayanAbbas1/dbdelve/dbdelve"
       "steam"
       "whatsapp"
     ];
