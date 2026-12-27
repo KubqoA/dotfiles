@@ -2,7 +2,6 @@
   imports = lib.imports ["darwin/base"];
 
   my.icons = {
-    "/Applications/Logi Options.app" = ./icons/logi-options.icns;
     "/Applications/WireGuard.app" = ./icons/wireguard.icns;
   };
 
