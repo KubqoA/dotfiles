@@ -4,22 +4,14 @@
   # home-manager on darwin doesn't support gpg-agent service, so it needs to be enabled here
   programs.gnupg.agent.enable = true;
 
+  # libpq is keg-only, expose psql and pg_config (needed to build the pg gem)
+  environment.systemPath = ["/opt/homebrew/opt/libpq/bin"];
+
   homebrew = {
+    # Databases run in per-project containers (OrbStack), only client libraries are installed natively
     brews = [
       "pinentry-mac"
-
-      {
-        name = "postgresql@18";
-        restart_service = "changed";
-      }
-      {
-        name = "mariadb";
-        restart_service = "changed";
-      }
-      {
-        name = "valkey";
-        restart_service = "changed";
-      }
+      "libpq" # pg gem and psql
     ];
 
     casks = [
