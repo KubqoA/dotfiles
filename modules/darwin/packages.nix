@@ -2,6 +2,8 @@
   imports = lib.imports ["nixos/packages"];
 
   homebrew = {
+    taps = ["nolight132/tap"];
+
     brews = [
       "bitwarden-cli"
       "cmake"
@@ -29,18 +31,17 @@
       "monitorcontrol"
       "notion"
       "obsidian"
+      "openlogi"
       "orbstack"
-      "raycast"
-      "spotify"
+      "tinycast"
+      "nolight132/tap/sonora"
       "zed"
-      "zen"
 
       # AI
       "claude-code@latest"
       "claude"
-
       "codex"
-      "codex-app"
+      "chatgpt"
     ];
 
     masApps = {

@@ -12,6 +12,7 @@ in {
     enable = true;
 
     # Homebrew is shared by all users, so install packages requested by home-manager configs of this host
+    taps = lib.concatLists (fromHomes "taps");
     brews = lib.concatLists (fromHomes "brews");
     casks = lib.concatLists (fromHomes "casks");
     masApps = lib.mkMerge (fromHomes "masApps");

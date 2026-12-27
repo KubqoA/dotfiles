@@ -12,7 +12,7 @@
       "/Applications/Helium.app"
       "/Applications/Ghostty.app"
       "/Applications/Zed.app"
-      "/Applications/Spotify.app"
+      "/Applications/Sonora.app"
       "/Applications/Slack.app"
     ];
     uuid = "B1819449-1EB0-4B20-9148-5DBE2695842B";

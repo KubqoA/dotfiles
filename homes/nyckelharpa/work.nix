@@ -15,7 +15,7 @@
       "/Applications/Helium.app"
       "/Applications/Ghostty.app"
       "/Applications/Zed.app"
-      "/Applications/Spotify.app"
+      "/Applications/Sonora.app"
       "/Applications/Slack.app"
     ];
     uuid = "11B0141F-0259-41E4-8726-23F3ADBDC116";
@@ -24,7 +24,6 @@
   # Installed system-wide by the nyckelharpa darwin config
   homebrew = {
     casks = [
-      "beekeeper-studio"
       "httpie-desktop"
       "notion-calendar"
       "slack"

@@ -22,11 +22,9 @@
       }
     ];
 
-    # Hardware and system-level apps, user apps are declared in the home configs
     casks = [
       "imaging-edge-webcam"
       "keyboardcleantool"
-      "logi-options+"
       "private-internet-access"
     ];
   };

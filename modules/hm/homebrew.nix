@@ -1,4 +1,4 @@
-# Copy of nix-darwin's `homebrew.{brews,casks,masApps}` options for home configs.
+# Copy of nix-darwin's `homebrew.{taps,brews,casks,masApps}` options for home configs.
 # Homebrew is shared by all users on macOS, so these are collected and installed by the darwin host config.
 {lib, ...}:
 with lib; let
@@ -9,6 +9,7 @@ with lib; let
   };
 in {
   options.homebrew = {
+    taps = packages;
     brews = packages;
     casks = packages;
     masApps = mkOption {

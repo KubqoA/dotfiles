@@ -18,7 +18,7 @@
       "/Applications/Helium.app"
       "/Applications/Ghostty.app"
       "/Applications/Zed.app"
-      "/Applications/Spotify.app"
+      "/Applications/Sonora.app"
       "/Applications/WhatsApp.app"
     ];
     uuid = "9A95453F-92B5-4C37-98FD-7809C8B7CE44";
@@ -30,10 +30,12 @@
 
   # Installed system-wide by the nyckelharpa darwin config
   homebrew = {
-    brews = ["cloudflare-wrangler"];
+    taps = [
+      "ShayanAbbas1/dbdelve"
+    ];
+    brews = ["wrangler"];
     casks = [
-      "google-chrome"
-      "iina"
+      "ShayanAbbas1/dbdelve/dbdelve"
       "steam"
       "whatsapp"
     ];
