@@ -50,6 +50,24 @@ inputs: lib: _:
       };
     });
 
+  # On macOS creates a simple package that symlinks to a binary inside an app bundle in /Applications
+  app-alias = pkgs: app: name:
+    lib.mkIf pkgs.stdenv.hostPlatform.isDarwin
+    (pkgs.stdenv.mkDerivation {
+      name = "${name}-app";
+      version = "1.0.0";
+      dontUnpack = true;
+      installPhase = ''
+        mkdir -p $out/bin
+        ln -s "/Applications/${app}.app/Contents/MacOS/${name}" $out/bin/${name}
+      '';
+      meta = with pkgs.lib; {
+        mainProgram = "${name}";
+        description = "Wrapper for ${name} from ${app}.app";
+        platforms = platforms.darwin;
+      };
+    });
+
   capitalize = str: lib.toUpper (lib.substring 0 1 str) + lib.substring 1 (-1) str;
   compactAttrs = lib.filterAttrs (_: value: value != null);
   mapToAttrs = fn: list: builtins.listToAttrs (map fn list);
