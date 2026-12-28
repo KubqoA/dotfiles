@@ -24,10 +24,6 @@
     enable = true;
     plugins = [
       {
-        name = "fish-async-prompt";
-        src = pkgs.fishPlugins.async-prompt;
-      }
-      {
         # Patch from https://github.com/thenktor/hydro to show username@hostname on SSH connections
         name = "hydro";
         src = pkgs.applyPatches {
@@ -38,7 +34,11 @@
       }
       {
         name = "sponge";
-        src = pkgs.fishPlugins.sponge;
+        src = pkgs.fishPlugins.sponge.src;
+      }
+      {
+        name = "autopair";
+        src = pkgs.fishPlugins.autopair.src;
       }
     ];
     functions = {
