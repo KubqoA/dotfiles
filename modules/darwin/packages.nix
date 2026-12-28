@@ -1,6 +1,8 @@
 {lib, ...}: {
   imports = lib.imports ["darwin/ai" "nixos/packages"];
 
+  environment.systemPath = ["/opt/homebrew/opt/libpq/bin"];
+
   homebrew = {
     taps = [
       "nolight132/tap"
@@ -14,8 +16,9 @@
       "dive"
       "gh"
       "httpie"
+      "libpq"
       "mas"
-      "mise"
+      "valkey"
 
       # newer version of CLIs present in MacOS
       "less"

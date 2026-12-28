@@ -9,23 +9,4 @@
     enableKeyMapping = true;
     nonUS.remapTilde = true;
   };
-
-  homebrew = {
-    brews = [
-      "shfmt"
-
-      "postgresql@18"
-      "valkey"
-    ];
-
-    casks = [
-      "httpie-desktop"
-      "notion-calendar"
-      "slack"
-    ];
-
-    masApps = {
-      WireGuard = 1451685025;
-    };
-  };
 }

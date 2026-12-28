@@ -23,5 +23,7 @@ in {
     '';
   };
 
+  homebrew.brews = ["pinentry-mac"];
+
   home.shellAliases.importgpg = "bw get notes GPG | gpg --import && echo '990D46A4F8E4A895ACA14D6D883E485DBD16738C:6:' | gpg --import-ownertrust";
 }

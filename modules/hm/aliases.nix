@@ -32,7 +32,6 @@
     os = "${osCommand} --flake \"${config.dotfilesPath}\"";
     dots = "$EDITOR \"${config.dotfilesPath}\"";
     zd = "cd \"${config.dotfilesPath}\"";
-    # user run expires home-manager and XDG profiles, sudo run expires system generations and collects the store
     nix-gc = "hm expire-generations '-3 days' && nix-collect-garbage --delete-older-than 3d && sudo nix-collect-garbage --delete-older-than 3d";
   };
 }

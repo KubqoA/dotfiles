@@ -68,10 +68,6 @@ in {
       }
       // osSepcificVars;
 
-    shellAliases = {
-      puma-dev = "puma-dev --dir \"${config.xdg.configHome}/puma-dev\"";
-    };
-
     # Required build tools
     packages = with pkgs; [
       gcc
@@ -81,6 +77,22 @@ in {
       bison
     ];
   };
+
+  homebrew.brews = [
+    "autoconf"
+    "gmp"
+    "jemalloc"
+    "libsodium"
+    "libyaml"
+    "openssl@3"
+    "python-setuptools"
+    "readline"
+    "vips"
+    {
+      name = "libiconv";
+      link = true;
+    }
+  ];
 
   xdg.configFile = {
     "gem/gemrc".text = ''

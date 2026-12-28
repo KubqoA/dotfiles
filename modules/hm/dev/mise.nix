@@ -6,6 +6,8 @@
 }: {
   programs.git.ignores = ["mise.local.toml"];
 
+  homebrew.brews = ["mise"];
+
   programs.mise = {
     enable = true;
     # On macOS manage mise by homebrew - more frequent updates

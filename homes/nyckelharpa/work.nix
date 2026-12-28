@@ -21,7 +21,6 @@
     uuid = "11B0141F-0259-41E4-8726-23F3ADBDC116";
   };
 
-  # Installed system-wide by the nyckelharpa darwin config
   homebrew = {
     casks = [
       "httpie-desktop"

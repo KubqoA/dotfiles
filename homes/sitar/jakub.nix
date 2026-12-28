@@ -18,6 +18,18 @@
     uuid = "B1819449-1EB0-4B20-9148-5DBE2695842B";
   };
 
+  homebrew = {
+    casks = [
+      "httpie-desktop"
+      "notion-calendar"
+      "slack"
+    ];
+
+    masApps = {
+      WireGuard = 1451685025;
+    };
+  };
+
   programs.fish.interactiveShellInit = ''
     export GITHUB_PERSONAL_ACCESS_TOKEN="$(security find-generic-password -a $USER -s github-pat -w 2>/dev/null)"
   '';

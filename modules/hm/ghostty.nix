@@ -10,7 +10,7 @@
 
   programs.ghostty = {
     enable = true;
-    # On macOS the nix build of ghostty is broken, the cask doesn't link its CLI into the Homebrew prefix
+    # On macOS the nix build of ghostty is broken
     package = lib.app-alias pkgs "Ghostty" "ghostty";
     installBatSyntax = lib.mkForce false;
     settings = {

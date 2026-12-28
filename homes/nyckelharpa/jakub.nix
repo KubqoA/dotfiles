@@ -28,7 +28,6 @@
     eza.enable = true;
   };
 
-  # Installed system-wide by the nyckelharpa darwin config
   homebrew = {
     brews = ["wrangler"];
     casks = [
