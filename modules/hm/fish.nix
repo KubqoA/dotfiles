@@ -24,12 +24,12 @@
     enable = true;
     plugins = [
       {
-        # Patch from https://github.com/thenktor/hydro to show username@hostname on SSH connections
+        # With unmerged upstream PRs, see the patch header
         name = "hydro";
         src = pkgs.applyPatches {
-          name = "hydro-user-host";
+          name = "hydro-patched";
           src = pkgs.fishPlugins.hydro.src;
-          patches = [./hydro-user-host.patch];
+          patches = [./fish-hydro.patch];
         };
       }
       {

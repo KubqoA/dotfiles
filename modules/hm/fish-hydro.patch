@@ -1,4 +1,10 @@
+Unmerged pull requests of https://github.com/jorgebucaran/hydro
+- #62 add a username@hostname section to the prompt
+- #77 fix git detection for detached HEAD
+- #72 fix "There are still jobs active" on exit
+
 diff --git a/conf.d/hydro.fish b/conf.d/hydro.fish
+index fad292e..73c11d3 100644
 --- a/conf.d/hydro.fish
 +++ b/conf.d/hydro.fish
 @@ -31,6 +31,39 @@ function _hydro_pwd --on-variable PWD --on-variable hydro_ignored_git_paths --on
@@ -41,7 +47,7 @@ diff --git a/conf.d/hydro.fish b/conf.d/hydro.fish
  function _hydro_postexec --on-event fish_postexec
      set --local last_status $pipestatus
      set --global _hydro_status "$_hydro_newline$_hydro_color_prompt$hydro_symbol_prompt"
-@@ -60,6 +93,7 @@ end
+@@ -60,19 +93,25 @@ end
  function _hydro_prompt --on-event fish_prompt
      set --query _hydro_status || set --global _hydro_status "$_hydro_newline$_hydro_color_prompt$hydro_symbol_prompt"
      set --query _hydro_pwd || _hydro_pwd
@@ -49,7 +55,39 @@ diff --git a/conf.d/hydro.fish b/conf.d/hydro.fish
  
      command kill $_hydro_last_pid 2>/dev/null
  
-@@ -115,7 +149,7 @@ end
+     set --query _hydro_skip_git_prompt && set $_hydro_git && return
+ 
+     fish --private --command "
+-        set branch (
+-            command git branch --show-current 2>/dev/null ||
+-            command git describe --tags --exact-match HEAD 2>/dev/null ||
+-            command git rev-parse --short HEAD 2>/dev/null |
+-                string replace --regex -- '(.+)' '@\$1'
+-        )
++        set branch (command git branch --show-current 2>/dev/null)
+ 
++        if test -z \"\$branch\"
++            set branch (command git describe --tags --exact-match HEAD 2>/dev/null)
++        end
++
++        if test -z \"\$branch\"
++            set branch (
++                command git rev-parse --short HEAD 2>/dev/null |
++                    string replace --regex -- '(.+)' '@\$1'
++            )
++        end
+         test -z \"\$$_hydro_git\" && set --universal $_hydro_git \"\$branch \"
+ 
+         command git diff-index --quiet HEAD 2>/dev/null
+@@ -103,6 +142,7 @@ function _hydro_prompt --on-event fish_prompt
+ end
+ 
+ function _hydro_fish_exit --on-event fish_exit
++    command kill $_hydro_last_pid 2>/dev/null
+     set --erase $_hydro_git
+ end
+ 
+@@ -115,7 +155,7 @@ end
  
  set --global hydro_color_normal (set_color normal)
  
@@ -59,6 +97,7 @@ diff --git a/conf.d/hydro.fish b/conf.d/hydro.fish
          set --query $color && set --global _$color (set_color $$color)
      end && $color
 diff --git a/functions/fish_prompt.fish b/functions/fish_prompt.fish
+index aa853be..653828c 100644
 --- a/functions/fish_prompt.fish
 +++ b/functions/fish_prompt.fish
 @@ -1,3 +1,3 @@
