@@ -19,6 +19,8 @@
       window-padding-x = 10;
       window-padding-y = 10;
       font-family = "JetBrainsMono Nerd Font Mono";
+      notify-on-command-finish = "unfocused";
+      notify-on-command-finish-action = "no-bell,notify";
     };
     themes = {
       kanso-zen = {
