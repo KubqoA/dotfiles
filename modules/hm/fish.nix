@@ -42,27 +42,27 @@
       }
     ];
     functions = {
-      fish_greeting = "echo -n $fish_greeting";
-    };
-    interactiveShellInit = let
-      optionalGreeting =
+      fish_greeting =
         if builtins.isString config.programs.fish.art
-        then ''"${config.programs.fish.art}"''
+        then ''echo -n "${config.programs.fish.art}"''
         else "";
-    in ''
-      set -U fish_greeting ${optionalGreeting}
-      set -U fish_prompt_pwd_dir_length 10
-      set -g hydro_symbol_start "\n"
-      set -g hydro_symbol_prompt "❯"
-      set -g hydro_symbol_git_dirty "*"
-      set -g hydro_symbol_git_ahead "⇡"
-      set -g hydro_symbol_git_behind "⇣"
-      set -g hydro_color_pwd blue
-      set -g hydro_color_git brblack
-      set -g hydro_color_prompt magenta
-      set -g hydro_color_duration yellow
-      set -g hydro_multiline true
-      set -g hydro_cmd_duration_threshold 10000
-    '';
+    };
   };
+
+  # Sourced before conf.d/plugin-hydro.fish, so hydro's variable handlers don't run on startup
+  config.xdg.configFile."fish/conf.d/hydro-settings.fish".text = ''
+    status is-interactive || exit
+    set -g fish_prompt_pwd_dir_length 10
+    set -g hydro_symbol_start "\n"
+    set -g hydro_symbol_prompt "❯"
+    set -g hydro_symbol_git_dirty "*"
+    set -g hydro_symbol_git_ahead "⇡"
+    set -g hydro_symbol_git_behind "⇣"
+    set -g hydro_color_pwd blue
+    set -g hydro_color_git brblack
+    set -g hydro_color_prompt magenta
+    set -g hydro_color_duration yellow
+    set -g hydro_multiline true
+    set -g hydro_cmd_duration_threshold 10000
+  '';
 }

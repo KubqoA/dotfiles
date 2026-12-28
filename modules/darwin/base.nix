@@ -19,7 +19,10 @@
   ];
 
   # Necessary here to set correct PATH, configuration managed by home-manager
-  programs.fish.enable = true;
+  programs.fish = {
+    enable = true;
+    useBabelfish = true;
+  };
 
   # Declare the primary user and every user with a home-manager config on this host.
   # Set the knownUsers so that the default shell works

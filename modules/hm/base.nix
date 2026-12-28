@@ -1,6 +1,7 @@
 {
   config,
   inputs,
+  lib,
   pkgs,
   ...
 }: {
@@ -30,7 +31,14 @@
       config.theme = "base16";
     };
     fzf.enable = true;
-    zoxide.enable = true;
+    zoxide = {
+      enable = true;
+      # Sourced from a file generated at build time instead of running `zoxide init` on every start
+      enableFishIntegration = false;
+    };
+    fish.interactiveShellInit = lib.mkIf config.programs.zoxide.enable ''
+      source ${pkgs.runCommand "zoxide-init.fish" {} "${lib.getExe config.programs.zoxide.package} init fish > $out"}
+    '';
   };
 
   home.stateVersion = "25.11";
