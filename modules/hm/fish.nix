@@ -28,13 +28,12 @@
         src = pkgs.fishPlugins.async-prompt;
       }
       {
-        # Using a fork of hydro that shows username@hostname on SSH connections
+        # Patch from https://github.com/thenktor/hydro to show username@hostname on SSH connections
         name = "hydro";
-        src = pkgs.fetchFromGitHub {
-          owner = "thenktor";
-          repo = "hydro";
-          rev = "6714689d10b7173fe8d7afa9cba21d5839d31451";
-          hash = "sha256-LknEQ1wMDRIJ8JcsPVK/LrJC0sgVWyR08pIEoNLnHPQ=";
+        src = pkgs.applyPatches {
+          name = "hydro-user-host";
+          src = pkgs.fishPlugins.hydro.src;
+          patches = [./hydro-user-host.patch];
         };
       }
       {
